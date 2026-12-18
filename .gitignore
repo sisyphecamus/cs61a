@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+
+# OK autograder state
+.ok_history
+.ok_messages
+.ok_storage
+.ok_disabled
