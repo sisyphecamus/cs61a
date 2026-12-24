@@ -25,7 +25,14 @@ def num_eights(num):
     True
     """
     "*** YOUR CODE HERE ***"
-
+    if num == 0:
+        return 0
+    elif (num-num//10*10)==8:
+        return 1 + num_eights(num//10)
+    else:
+        return num_eights(num//10)
+    
+    
 
 def digit_distance(num):
     """Determines the digit distance of num.
@@ -47,6 +54,10 @@ def digit_distance(num):
     True
     """
     "*** YOUR CODE HERE ***"
+    if num//10==0:
+        return 0
+    else:
+        return abs(num%100//10-num%10) + digit_distance(num//10)
 
 
 def interleaved_sum(num, f_odd, f_even):
@@ -71,7 +82,16 @@ def interleaved_sum(num, f_odd, f_even):
     True
     """
     "*** YOUR CODE HERE ***"
-
+    #mutual recursive
+    def is_odd(k):
+        if k>num:
+            return 0
+        elif k==num:
+            return f_odd(k)
+        else:
+            return f_odd(k)+f_even(k+1)+is_odd(k+2)
+    return is_odd(1)
+    
 
 def next_smaller_dollar(bill):
     """Returns the next smaller bill in order."""
@@ -107,6 +127,21 @@ def count_dollars(sum_needed):
     True
     """
     "*** YOUR CODE HERE ***"
+    # sum_needed=a*1+b*5+c*10+d*20+e*50+f*100, all args are non-negative
+    def cnt(total_needed,largest_bill):
+        if total_needed<0:
+            return 0
+        elif total_needed==0:
+            return 1
+        elif largest_bill==None:
+            return 0
+        else:
+            with_bill=cnt(total_needed-largest_bill,largest_bill)
+            without_bill=cnt(total_needed,next_smaller_dollar(largest_bill))
+            return with_bill+without_bill
+    return cnt(sum_needed,100)
+    
+   
 
 
 def next_larger_dollar(bill):
@@ -143,7 +178,18 @@ def count_dollars_upward(sum_needed):
     True
     """
     "*** YOUR CODE HERE ***"
-
+    def cnt(sum_needed,smallest_bill):
+        if smallest_bill==None:
+            return 0
+        elif sum_needed==0:
+            return 1
+        elif sum_needed<0:
+            return 0
+        else:
+            with_bill=cnt(sum_needed-smallest_bill,smallest_bill)
+            without_bill=cnt(sum_needed,next_larger_dollar(smallest_bill))
+            return with_bill+without_bill
+    return cnt(sum_needed,1)
 
 def print_move(origin, destination):
     """Print instructions to move a disk."""
@@ -178,6 +224,16 @@ def move_stack(num, start, end):
     """
     assert 1 <= start <= 3 and 1 <= end <= 3 and start != end, "Bad start/end"
     "*** YOUR CODE HERE ***"
+    #print_move(orig,dest)
+    #move_stack(num-1,start,other)
+    #move_stack(1,start,end)
+    #move_stack(num-1,other,end)
+    if num<=0:
+        return
+    else:
+        move_stack(num-1,start,6-start-end)
+        print_move(start,end)
+        move_stack(num-1,6-start-end,end)
 
 
 from operator import sub, mul

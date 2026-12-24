@@ -7,3 +7,6 @@ __pycache__/
 .ok_messages
 .ok_storage
 .ok_disabled
+
+# macOS
+.DS_Store
